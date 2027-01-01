@@ -1,737 +1,152 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ulises A. Ferrer — Resume</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0b0e14;
-    --surface: #111520;
-    --surface2: #161b28;
-    --border: #1e2535;
-    --border-bright: #2a3550;
-    --accent: #00d4ff;
-    --accent2: #7b5ea7;
-    --accent3: #f0a500;
-    --text: #d4dde8;
-    --text-dim: #6b7a96;
-    --text-bright: #eaf2ff;
-    --green: #00e5a0;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13.5px;
-    line-height: 1.65;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* Animated grid background */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .page {
-    position: relative;
-    z-index: 1;
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 48px 32px 64px;
-  }
-
-  /* ── HEADER ── */
-  .header {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: 24px;
-    padding-bottom: 32px;
-    border-bottom: 1px solid var(--border-bright);
-    margin-bottom: 40px;
-    animation: fadeDown 0.6s ease both;
-  }
-
-  .name-block {}
-  .eyebrow {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 6px;
-    opacity: 0.85;
-  }
-  .name {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(52px, 8vw, 80px);
-    letter-spacing: 0.04em;
-    line-height: 0.95;
-    color: var(--text-bright);
-  }
-  .name span {
-    color: var(--accent);
-  }
-  .title-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    border: 1px solid var(--border-bright);
-    padding: 4px 12px;
-    border-radius: 2px;
-  }
-  .title-tag::before {
-    content: '';
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 8px var(--green);
-    flex-shrink: 0;
-  }
-
-  .contact-block {
-    text-align: right;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .contact-item {
-    font-family: 'DM Mono', monospace;
-    font-size: 10.5px;
-    color: var(--text-dim);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .contact-item:hover { color: var(--accent); }
-  .contact-item .label {
-    color: var(--accent2);
-    margin-right: 6px;
-    font-size: 9px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-
-  /* ── LAYOUT ── */
-  .body-grid {
-    display: grid;
-    grid-template-columns: 1fr 260px;
-    gap: 36px;
-    align-items: start;
-  }
-
-  /* ── SECTION ── */
-  .section {
-    margin-bottom: 36px;
-    animation: fadeUp 0.5s ease both;
-  }
-  .section:nth-child(1) { animation-delay: 0.1s; }
-  .section:nth-child(2) { animation-delay: 0.2s; }
-  .section:nth-child(3) { animation-delay: 0.3s; }
-  .section:nth-child(4) { animation-delay: 0.4s; }
-
-  .section-label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 16px;
-  }
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--border-bright), transparent);
-  }
-  .section-label span {
-    color: var(--text-dim);
-    margin-right: 2px;
-  }
-
-  /* ── SUMMARY ── */
-  .summary-text {
-    font-size: 13px;
-    line-height: 1.75;
-    color: var(--text-dim);
-    border-left: 2px solid var(--accent);
-    padding-left: 14px;
-  }
-  .summary-text strong {
-    color: var(--text);
-    font-weight: 500;
-  }
-
-  /* ── JOB ── */
-  .job {
-    margin-bottom: 24px;
-    padding: 18px 20px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    position: relative;
-    transition: border-color 0.2s;
-  }
-  .job:hover {
-    border-color: var(--border-bright);
-  }
-  .job::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 12px; bottom: 12px;
-    width: 2px;
-    background: linear-gradient(180deg, var(--accent), var(--accent2));
-    border-radius: 0 2px 2px 0;
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-  .job:hover::before { opacity: 1; }
-
-  .job-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-bottom: 4px;
-  }
-  .job-title {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-bright);
-    letter-spacing: 0.01em;
-  }
-  .job-dates {
-    font-family: 'DM Mono', monospace;
-    font-size: 9.5px;
-    color: var(--accent3);
-    letter-spacing: 0.1em;
-    white-space: nowrap;
-    padding-top: 2px;
-  }
-  .job-company {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: var(--accent2);
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  .job-bullets {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .job-bullets li {
-    font-size: 12.5px;
-    color: var(--text-dim);
-    padding-left: 14px;
-    position: relative;
-    line-height: 1.6;
-  }
-  .job-bullets li::before {
-    content: '›';
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-    font-size: 14px;
-    line-height: 1.45;
-  }
-  .job-bullets li strong {
-    color: var(--text);
-    font-weight: 500;
-  }
-
-  /* ── PROJECT ── */
-  .project {
-    margin-bottom: 18px;
-    padding: 14px 16px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-  }
-  .project-title {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-bright);
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .project-title::before {
-    content: '//';
-    color: var(--accent);
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    opacity: 0.7;
-  }
-  .project-bullets {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .project-bullets li {
-    font-size: 12px;
-    color: var(--text-dim);
-    padding-left: 12px;
-    position: relative;
-    line-height: 1.6;
-  }
-  .project-bullets li::before {
-    content: '▸';
-    position: absolute;
-    left: 0;
-    color: var(--accent2);
-    font-size: 9px;
-    top: 4px;
-  }
-  .project-sub-label {
-    color: var(--green);
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    display: block;
-    margin-bottom: 2px;
-  }
-
-  /* ── SIDEBAR ── */
-  .sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    animation: fadeUp 0.5s ease 0.5s both;
-  }
-
-  /* ── SKILL GROUPS ── */
-  .skill-group {
-    margin-bottom: 0;
-  }
-  .skill-group-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent3);
-    margin-bottom: 8px;
-  }
-  .skill-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-  .pill {
-    font-family: 'DM Mono', monospace;
-    font-size: 9.5px;
-    padding: 3px 9px;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    color: var(--text-dim);
-    letter-spacing: 0.04em;
-    transition: border-color 0.15s, color 0.15s;
-  }
-  .pill:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .pill.hl {
-    border-color: var(--accent2);
-    color: var(--accent2);
-    background: rgba(123,94,167,0.08);
-  }
-
-  /* ── CERTS ── */
-  .cert-item {
-    padding: 10px 12px;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    margin-bottom: 6px;
-    position: relative;
-    overflow: hidden;
-  }
-  .cert-name {
-    font-size: 11.5px;
-    font-weight: 500;
-    color: var(--text-bright);
-    line-height: 1.4;
-    margin-bottom: 2px;
-  }
-  .cert-status {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .cert-status.active { color: var(--green); }
-  .cert-status.progress { color: var(--accent3); }
-  .cert-item .bar {
-    position: absolute;
-    bottom: 0; left: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-  }
-  .cert-item.wip .bar {
-    background: linear-gradient(90deg, var(--accent3), var(--accent2));
-    width: 50%;
-  }
-  .cert-item:not(.wip) .bar { width: 100%; }
-
-  /* ── EDUCATION ── */
-  .edu-item {
-    padding: 10px 12px;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-  }
-  .edu-degree {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-bright);
-    margin-bottom: 3px;
-  }
-  .edu-school {
-    font-family: 'DM Mono', monospace;
-    font-size: 9.5px;
-    color: var(--text-dim);
-    letter-spacing: 0.06em;
-  }
-  .edu-status {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    color: var(--accent3);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-top: 3px;
-  }
-
-  /* ── MOTTO ── */
-  .motto {
-    padding: 14px;
-    border: 1px solid var(--border-bright);
-    border-radius: 3px;
-    background: linear-gradient(135deg, rgba(0,212,255,0.04), rgba(123,94,167,0.06));
-    text-align: center;
-  }
-  .motto-verse {
-    font-family: 'DM Sans', sans-serif;
-    font-style: italic;
-    font-size: 11.5px;
-    line-height: 1.65;
-    color: var(--text-dim);
-  }
-  .motto-ref {
-    display: block;
-    margin-top: 6px;
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    color: var(--accent2);
-    letter-spacing: 0.15em;
-  }
-
-  /* ── KEYFRAMES ── */
-  @keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-18px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @media print {
-    body { background: #fff; color: #111; }
-    body::before { display: none; }
-    .page { padding: 20px; }
-    * { animation: none !important; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ulises Ferrer's notes on systems, automation, and the small apps built along the way.">
+  <title>Odysseus / notes from the lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
     :root {
-      --bg: #fff; --surface: #f5f5f5; --surface2: #ebebeb;
-      --border: #ddd; --border-bright: #ccc;
-      --text: #222; --text-dim: #555; --text-bright: #000;
-      --accent: #0066cc; --accent2: #6633aa; --accent3: #cc7700; --green: #007a4d;
+      --ink: #17231d;
+      --muted: #64736a;
+      --paper: #f5f7f1;
+      --card: #fffef9;
+      --line: #dce5d8;
+      --lime: #c9ef74;
+      --green: #2b754f;
+      --orange: #e8764e;
+      --shadow: 0 18px 50px rgba(34, 64, 45, .08);
     }
-  }
-
-  @media (max-width: 720px) {
-    .body-grid { grid-template-columns: 1fr; }
-    .header { grid-template-columns: 1fr; }
-    .contact-block { text-align: left; }
-  }
-</style>
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1120px; margin: auto; padding: 0 28px; }
+    .nav { align-items: center; display: flex; justify-content: space-between; padding: 24px 0; }
+    .brand { align-items: center; display: flex; font-family: "Space Grotesk", sans-serif; font-size: 19px; font-weight: 700; gap: 10px; }
+    .brand-mark { align-items: center; background: var(--ink); border-radius: 50%; color: var(--lime); display: inline-flex; font-family: "DM Mono", monospace; font-size: 12px; height: 32px; justify-content: center; width: 32px; }
+    .nav-links { align-items: center; display: flex; gap: 28px; }
+    .nav-links a { color: var(--muted); font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--green); }
+    .menu { background: none; border: 0; color: var(--ink); cursor: pointer; display: none; font-size: 24px; }
+    .hero { display: grid; gap: 64px; grid-template-columns: 1.15fr .85fr; min-height: 570px; padding: 90px 0 96px; }
+    .kicker, .eyebrow { color: var(--green); font-family: "DM Mono", monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(48px, 7vw, 82px); letter-spacing: -.07em; line-height: .96; margin: 18px 0 25px; max-width: 700px; }
+    h1 em { color: var(--orange); font-style: normal; }
+    .hero-copy { color: var(--muted); font-size: 18px; max-width: 560px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button { border: 1px solid var(--ink); border-radius: 5px; font-size: 14px; font-weight: 700; padding: 12px 18px; }
+    .button.primary { background: var(--ink); color: var(--lime); }
+    .button:hover { box-shadow: 4px 4px 0 var(--orange); transform: translate(-2px, -2px); }
+    .hero-card { align-self: center; background: var(--ink); border-radius: 9px; box-shadow: 14px 14px 0 var(--lime); color: #eaf3e9; padding: 28px; transform: rotate(2deg); }
+    .terminal-top { border-bottom: 1px solid #435149; color: #91aa98; display: flex; font-family: "DM Mono", monospace; font-size: 11px; justify-content: space-between; padding-bottom: 16px; }
+    .hero-card pre { font-family: "DM Mono", monospace; font-size: 13px; line-height: 2; overflow-x: auto; padding-top: 20px; }
+    .code-green { color: var(--lime); }.code-orange { color: #f6a17f; }.code-muted { color: #91aa98; }
+    .section { border-top: 1px solid var(--line); padding: 76px 0 88px; }
+    .section-head { align-items: end; display: flex; justify-content: space-between; margin-bottom: 28px; }
+    h2 { font-family: "Space Grotesk", sans-serif; font-size: 38px; letter-spacing: -.05em; line-height: 1; margin-top: 10px; }
+    .section-intro { color: var(--muted); max-width: 410px; }
+    .posts { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); }
+    .post, .project { background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 24px; transition: box-shadow .2s, transform .2s; }
+    .post:hover, .project:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+    .post-date, .project-type { color: var(--orange); font-family: "DM Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    h3 { font-family: "Space Grotesk", sans-serif; font-size: 22px; letter-spacing: -.03em; line-height: 1.15; margin: 16px 0 12px; }
+    .post p, .project p { color: var(--muted); font-size: 14px; }
+    .read { color: var(--green); display: inline-block; font-size: 13px; font-weight: 700; margin-top: 22px; }
+    .lab { background: #eaf1e4; margin: 0 calc(50% - 50vw); padding-left: max(28px, calc(50vw - 532px)); padding-right: max(28px, calc(50vw - 532px)); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter { background: transparent; border: 1px solid var(--line); border-radius: 20px; color: var(--muted); cursor: pointer; font-family: inherit; font-size: 12px; padding: 7px 13px; }
+    .filter.active, .filter:hover { background: var(--ink); border-color: var(--ink); color: var(--lime); }
+    .projects { display: grid; gap: 18px; grid-template-columns: repeat(2, 1fr); }
+    .project { background: var(--paper); display: flex; flex-direction: column; min-height: 205px; }
+    .project h3 { margin-top: 13px; }.project .tags { margin-top: auto; padding-top: 24px; }
+    .tag { background: var(--lime); border-radius: 3px; color: var(--ink); display: inline-block; font-family: "DM Mono", monospace; font-size: 10px; margin: 3px 4px 0 0; padding: 4px 7px; }
+    .about-grid { display: grid; gap: 54px; grid-template-columns: .8fr 1.2fr; }
+    .about-copy { color: var(--muted); font-size: 17px; }.about-copy p + p { margin-top: 16px; }
+    .facts { border-left: 2px solid var(--lime); padding-left: 24px; }.fact { margin-bottom: 22px; }.fact strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 17px; }.fact span { color: var(--muted); font-size: 14px; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 26px 0 42px; }.footer-row { display: flex; justify-content: space-between; }.social { color: var(--green); font-weight: 700; margin-left: 18px; }
+    @media (max-width: 760px) {
+      .wrap { padding: 0 20px; }.nav { position: relative; }.menu { display: block; }.nav-links { background: var(--card); border: 1px solid var(--line); display: none; flex-direction: column; gap: 14px; padding: 18px; position: absolute; right: 0; top: 65px; width: 170px; z-index: 3; }.nav-links.open { display: flex; }
+      .hero { display: block; min-height: 0; padding: 65px 0 80px; }.hero-card { margin: 58px 8px 0; }.section { padding: 58px 0 68px; }.section-head { align-items: start; flex-direction: column; gap: 18px; }.posts, .projects, .about-grid { grid-template-columns: 1fr; }.lab { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
+      .footer-row { align-items: start; flex-direction: column; gap: 16px; }.social { margin-left: 0; margin-right: 18px; }
+    }
+  </style>
 </head>
 <body>
-<div class="page">
-
-  <!-- HEADER -->
-  <header class="header">
-    <div class="name-block">
-      <div class="eyebrow">Cloud Infrastructure · Production Engineering</div>
-      <div class="name">Ulises A.<br><span>Ferrer</span></div>
-      <div class="title-tag">Available · Tampa Bay, FL</div>
-    </div>
-    <div class="contact-block">
-      <a href="tel:8139196094" class="contact-item"><span class="label">tel</span>(813) 919-6094</a>
-      <a href="mailto:ulises31ferrer@icloud.com" class="contact-item"><span class="label">email</span>ulises31ferrer@icloud.com</a>
-      <a href="https://linkedin.com/in/ulisesaferrer" class="contact-item" target="_blank"><span class="label">li</span>linkedin.com/in/ulisesaferrer</a>
-    </div>
-  </header>
-
-  <div class="body-grid">
-    <!-- MAIN COLUMN -->
-    <main>
-
-      <!-- SUMMARY -->
-      <section class="section">
-        <div class="section-label"><span>01</span> Summary</div>
-        <p class="summary-text">
-          Cloud Infrastructure Engineer with <strong>5+ years</strong> maintaining the stability, security, and performance of critical enterprise applications and hybrid infrastructure in <strong>regulated financial environments</strong>. Proven expertise in automated infrastructure provisioning, L3 complex escalations, and incident management. Strong foundation in <strong>AWS and Azure</strong>, with a track record of developing automated workflows using <strong>PowerShell and Python</strong> to eliminate manual overhead and optimize production reliability.
-        </p>
-      </section>
-
-      <!-- EXPERIENCE -->
-      <section class="section">
-        <div class="section-label"><span>02</span> Experience</div>
-
-        <!-- Suncoast -->
-        <div class="job">
-          <div class="job-header">
-            <div class="job-title">Production Support Specialist</div>
-            <div class="job-dates">NOV 2025 — PRESENT</div>
-          </div>
-          <div class="job-company">Suncoast Credit Union · Tampa, FL</div>
-          <ul class="job-bullets">
-            <li>Serve as the <strong>final L3 technical escalation point</strong> for the full enterprise software ecosystem — internally-developed cloud-linked apps and complex third-party integrations in a regulated financial environment.</li>
-            <li>Triage and resolve high-priority infrastructure and application incidents for internal staff, members, and external API consumers, ensuring strict compliance and continuity of critical financial services.</li>
-            <li>Collaborate directly with Architecture, DevSecOps, Engineering, and QA to deploy system hotfixes, optimize environment configurations, and contribute to production infrastructure improvements.</li>
-            <li>Research and implement infrastructure improvements informed by <strong>SRE principles</strong> — SLOs/SLIs and blameless postmortems — to increase platform availability.</li>
-          </ul>
-        </div>
-
-        <!-- ConnectWise SSS II -->
-        <div class="job">
-          <div class="job-header">
-            <div class="job-title">Software Support Specialist II — ScreenConnect Enterprise</div>
-            <div class="job-dates">JUL 2023 — NOV 2025</div>
-          </div>
-          <div class="job-company">ConnectWise · Tampa, FL</div>
-          <ul class="job-bullets">
-            <li>Acted as the <strong>final infrastructure escalation engineering point</strong> for enterprise incidents — hybrid cloud/on-prem deployments, load-balanced application tiers, and authentication systems.</li>
-            <li>Authored robust <strong>PowerShell and Python automation scripts</strong> for ScreenConnect server lifecycle management — provisioning, patching, and configuration — reducing manual administration hours for 90K+ customers.</li>
-            <li>Tuned alerting thresholds and custom dashboards in <strong>AWS CloudWatch and OpenSearch</strong> to proactively detect infrastructure degradation, improving early warning coverage.</li>
-            <li>Executed deep-dive RCA using <strong>SQL, OpenSearch log analytics, MDbg, and Sysinternals</strong> to identify systemic failure modes and implement long-term engineering fixes.</li>
-            <li>Mentored junior engineering tiers in cloud infrastructure troubleshooting methodologies, successfully <strong>reducing L2→L3 escalation volume</strong>.</li>
-          </ul>
-        </div>
-
-        <!-- ConnectWise TKS -->
-        <div class="job">
-          <div class="job-header">
-            <div class="job-title">Technical Knowledge Specialist — ScreenConnect</div>
-            <div class="job-dates">OCT 2022 — JUL 2023</div>
-          </div>
-          <div class="job-company">ConnectWise · Tampa, FL</div>
-          <ul class="job-bullets">
-            <li>Provided Tier II escalation engineering for complex application, network, and systems-layer issues across global cloud and on-prem ScreenConnect infrastructure.</li>
-            <li>Developed advanced troubleshooting runbooks, architecture deployment guides, and internal technical documentation that accelerated engineer onboarding and <strong>reduced MTTR</strong>.</li>
-          </ul>
-        </div>
-
-        <!-- ConnectWise HD -->
-        <div class="job">
-          <div class="job-header">
-            <div class="job-title">Help Desk Technician</div>
-            <div class="job-dates">APR 2021 — OCT 2022</div>
-          </div>
-          <div class="job-company">ConnectWise · Tampa, FL</div>
-          <ul class="job-bullets">
-            <li>Supported <strong>10,000+ global users</strong> across enterprise Windows, Linux, and macOS environments while maintaining service quality metrics and SLA compliance.</li>
-            <li>Administered Active Directory infrastructure, enforcing granular GPO policies, MFA implementation, and SSO integrations to maintain rigid security compliance.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- PROJECTS -->
-      <section class="section">
-        <div class="section-label"><span>03</span> Technical Projects</div>
-
-        <div class="project">
-          <div class="project-title">Automated Hybrid Cloud &amp; Home Lab Infrastructure</div>
-          <ul class="project-bullets">
-            <li><span class="project-sub-label">IaC</span>Modular Terraform configurations and AWS CloudFormation templates — automated VPCs, security groups, and EC2 compute provisioning.</li>
-            <li><span class="project-sub-label">CI/CD GitOps</span>GitHub Actions workflows for automated testing, linting, and deployment of IaC and application config scripts.</li>
-            <li><span class="project-sub-label">Containers</span>Deployed and managed containerized workloads using Docker across Fedora, RHEL, and Ubuntu — including custom Python automation scripts.</li>
-            <li><span class="project-sub-label">SRE</span>Defined SLO/SLI metrics, alert routing, and error budget monitoring for hosted services to simulate enterprise HA environments.</li>
-          </ul>
-        </div>
-
-        <div class="project">
-          <div class="project-title">North Terrace Church of Christ — Director of IT / Systems Engineer (Volunteer)</div>
-          <ul class="project-bullets">
-            <li><span class="project-sub-label">Identity &amp; Infra</span>Architected and deployed a virtualized infrastructure from the ground up using Proxmox, Active Directory, and Azure AD with hybrid identity sync and SSO/MFA.</li>
-            <li><span class="project-sub-label">Networking</span>Designed network segmentation, VLAN configurations, and secure remote access via pfSense-managed IPSec/SSL VPN.</li>
-            <li><span class="project-sub-label">Resilience</span>Integrated Synology NAS for automated backup/DR workflows and Git-based version control for infrastructure documentation.</li>
-          </ul>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-      <!-- SKILLS -->
-      <section class="section" style="margin-bottom:0">
-        <div class="section-label"><span>04</span> Skills</div>
-
-        <div class="skill-group">
-          <div class="skill-group-label">Cloud &amp; Infra</div>
-          <div class="skill-pills">
-            <span class="pill hl">AWS</span>
-            <span class="pill hl">Azure</span>
-            <span class="pill">EC2</span>
-            <span class="pill">S3</span>
-            <span class="pill">RDS</span>
-            <span class="pill">IAM</span>
-            <span class="pill">VPC</span>
-            <span class="pill">CloudWatch</span>
-            <span class="pill">Route53</span>
-            <span class="pill">Proxmox</span>
-            <span class="pill">Synology</span>
-          </div>
-        </div>
-
-        <div class="skill-group" style="margin-top:14px">
-          <div class="skill-group-label">Automation &amp; IaC</div>
-          <div class="skill-pills">
-            <span class="pill hl">PowerShell</span>
-            <span class="pill hl">Python</span>
-            <span class="pill">Terraform</span>
-            <span class="pill">Bash</span>
-            <span class="pill">GitHub Actions</span>
-            <span class="pill">Azure Functions</span>
-            <span class="pill">Git</span>
-          </div>
-        </div>
-
-        <div class="skill-group" style="margin-top:14px">
-          <div class="skill-group-label">Containers &amp; OS</div>
-          <div class="skill-pills">
-            <span class="pill">Docker</span>
-            <span class="pill">RHEL</span>
-            <span class="pill">Ubuntu</span>
-            <span class="pill">Fedora</span>
-            <span class="pill">Windows Server</span>
-            <span class="pill">VMware</span>
-          </div>
-        </div>
-
-        <div class="skill-group" style="margin-top:14px">
-          <div class="skill-group-label">Observability</div>
-          <div class="skill-pills">
-            <span class="pill">Grafana</span>
-            <span class="pill">Prometheus</span>
-            <span class="pill">OpenSearch</span>
-            <span class="pill">AppInsights</span>
-            <span class="pill">MDbg</span>
-          </div>
-        </div>
-
-        <div class="skill-group" style="margin-top:14px">
-          <div class="skill-group-label">Networking &amp; Security</div>
-          <div class="skill-pills">
-            <span class="pill">Active Directory</span>
-            <span class="pill">Azure AD</span>
-            <span class="pill">DNS/DHCP</span>
-            <span class="pill">VLANs</span>
-            <span class="pill">VPN</span>
-            <span class="pill">Zero Trust</span>
-            <span class="pill">SSO/MFA</span>
-            <span class="pill">pfSense</span>
-            <span class="pill">RBAC</span>
-            <span class="pill">SIEM</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- CERTIFICATIONS -->
-      <section class="section" style="margin-bottom:0">
-        <div class="section-label"><span>05</span> Certifications</div>
-
-        <div class="cert-item wip">
-          <div class="cert-name">Microsoft AZ-104<br>Azure Administrator Associate</div>
-          <div class="cert-status progress">In Progress · Expected Jul 2026</div>
-          <div class="bar"></div>
-        </div>
-
-        <div class="cert-item wip">
-          <div class="cert-name">AWS Certified<br>Cloud Practitioner</div>
-          <div class="cert-status progress">In Progress · Expected December 2026</div>
-          <div class="bar"></div>
-        </div>
-
-        <div class="cert-item">
-          <div class="cert-name">CompTIA Network+</div>
-          <div class="cert-status active">Certified</div>
-          <div class="bar"></div>
-        </div>
-
-        <div class="cert-item">
-          <div class="cert-name">CompTIA A+</div>
-          <div class="cert-status active">Certified</div>
-          <div class="bar"></div>
-        </div>
-
-        <div class="cert-item">
-          <div class="cert-name">CompTIA CIOS<br>IT Operations Specialist</div>
-          <div class="cert-status active">Certified</div>
-          <div class="bar"></div>
-        </div>
-      </section>
-
-      <!-- EDUCATION -->
-      <section class="section" style="margin-bottom:0">
-        <div class="section-label"><span>06</span> Education</div>
-        <div class="edu-item">
-          <div class="edu-degree">Associate of Arts<br>Computer Science</div>
-          <div class="edu-school">Hillsborough Community College<br>Tampa, FL</div>
-          <div class="edu-status">In Progress</div>
-        </div>
-      </section>
-
-      <!-- MOTTO -->
-      <div class="motto">
-        <p class="motto-verse">"Cast your bread upon the waters. For you will find it after many days."</p>
-        <span class="motto-ref">— Ecclesiastes 11:1</span>
+  <header class="wrap">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#"><span class="brand-mark">OF</span> Odysseus<span style="color:var(--orange)">.</span></a>
+      <button class="menu" id="menu-button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#writing">Writing</a><a href="#lab">The lab</a><a href="#about">About</a>
+        <a href="mailto:ulises31ferrer@icloud.com">Say hello ↗</a>
       </div>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap hero">
+      <div>
+        <p class="kicker">Systems engineer · builder · curious mind</p>
+        <h1>Small tools.<br><em>Useful</em> ideas.<br>Better systems.</h1>
+        <p class="hero-copy">I’m Ulises Ferrer. I write about infrastructure, automation, and the practical lessons hidden inside making things work.</p>
+        <div class="actions"><a class="button primary" href="#lab">Explore the lab ↓</a><a class="button" href="#writing">Read the notes</a></div>
+      </div>
+      <div class="hero-card" aria-label="A terminal-style introduction">
+        <div class="terminal-top"><span>~/odysseus/now</span><span>● ● ●</span></div>
+        <pre><span class="code-muted">$ whoami</span>
+<span class="code-green">ulises@builder</span>
 
-    </aside>
-  </div>
-</div>
+<span class="code-muted">focus =</span> [
+  <span class="code-orange">"reliable systems"</span>,
+  <span class="code-orange">"tiny useful apps"</span>,
+  <span class="code-orange">"learning in public"</span>
+]</pre>
+      </div>
+    </section>
+    <section class="wrap section" id="writing">
+      <div class="section-head"><div><p class="eyebrow">01 / field notes</p><h2>Recent writing</h2></div><p class="section-intro">Notes from the intersection of support, cloud infrastructure, and the joy of shipping a first version.</p></div>
+      <div class="posts">
+        <article class="post"><p class="post-date">Coming soon · 5 min read</p><h3>What production support teaches you about good software</h3><p>Reliability is less about heroics and more about building systems that explain themselves.</p><a class="read" href="mailto:ulises31ferrer@icloud.com?subject=Writing%20request">Read when published →</a></article>
+        <article class="post"><p class="post-date">Coming soon · 4 min read</p><h3>Automating the boring parts of a workday</h3><p>A practical look at the small scripts that turn repeated tasks into spare time for better work.</p><a class="read" href="mailto:ulises31ferrer@icloud.com?subject=Writing%20request">Read when published →</a></article>
+        <article class="post"><p class="post-date">Coming soon · 6 min read</p><h3>Notes from building in public</h3><p>Why imperfect projects, shared early, create better feedback loops than perfect plans.</p><a class="read" href="mailto:ulises31ferrer@icloud.com?subject=Writing%20request">Read when published →</a></article>
+      </div>
+    </section>
+    <section class="section lab" id="lab">
+      <div class="section-head"><div><p class="eyebrow">02 / the workshop</p><h2>Things I’m building</h2></div><div class="filters" aria-label="Filter projects"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="automation">Automation</button><button class="filter" data-filter="web">Web</button><button class="filter" data-filter="infra">Infrastructure</button></div></div>
+      <div class="projects">
+        <article class="project" data-category="automation infra"><p class="project-type">Automation · active</p><h3>Ops toolbox</h3><p>A growing collection of scripts for provisioning, patching, and keeping everyday infrastructure chores repeatable.</p><div class="tags"><span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">GitHub Actions</span></div></article>
+        <article class="project" data-category="web"><p class="project-type">Web · building</p><h3>This portfolio</h3><p>A calm, fast home for my notes, experiments, and the small applications that deserve a place to live.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></article>
+        <article class="project" data-category="infra"><p class="project-type">Infrastructure · learning</p><h3>Home lab journal</h3><p>Experiments with containers, Linux, and GitOps—documented to make the next rebuild easier than the last.</p><div class="tags"><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">GitOps</span></div></article>
+        <article class="project" data-category="automation web"><p class="project-type">Web · idea</p><h3>One useful thing</h3><p>A space for tiny utilities that solve one annoying problem well. More details soon.</p><div class="tags"><span class="tag">Prototype</span><span class="tag">Open source</span></div></article>
+      </div>
+    </section>
+    <section class="wrap section" id="about">
+      <div class="about-grid"><div><p class="eyebrow">03 / a little context</p><h2>Hi, I’m Ulises.</h2></div><div class="about-copy"><p>I’m a Systems and Support Engineer focused on keeping critical applications and hybrid infrastructure healthy. I like the work between the alert and the root cause: asking better questions, removing toil, and leaving systems more reliable than I found them.</p><p>This site is my corner of the internet for sharing what I learn and showing the small apps I build along the way.</p><div class="facts"><div class="fact"><strong>Currently exploring</strong><span>Cloud infrastructure, automation, and thoughtful developer tools.</span></div><div class="fact"><strong>Tools I reach for</strong><span>Python · PowerShell · Docker · GitHub Actions · Linux</span></div></div></div></div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-row"><span>© 2026 Ulises A. Ferrer · Built with curiosity.</span><span><a class="social" href="https://github.com/odysseustheironwolf" target="_blank" rel="noreferrer">GitHub ↗</a><a class="social" href="https://www.linkedin.com/in/ulisesaferrer/" target="_blank" rel="noreferrer">LinkedIn ↗</a></span></div></footer>
+  <script>
+    const menuButton = document.querySelector("#menu-button");
+    const navLinks = document.querySelector("#nav-links");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", isOpen);
+    });
+    document.querySelectorAll(".nav-links a").forEach((link) => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    }));
+    document.querySelectorAll(".filter").forEach((button) => button.addEventListener("click", () => {
+      document.querySelectorAll(".filter").forEach((item) => item.classList.remove("active"));
+      button.classList.add("active");
+      const filter = button.dataset.filter;
+      document.querySelectorAll(".project").forEach((project) => {
+        project.hidden = filter !== "all" && !project.dataset.category.includes(filter);
+      });
+    }));
+  </script>
 </body>
 </html>
